@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Bounty Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="grid-haze"></div>
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">AB</div>
+          <div>
+            <p class="eyebrow">Hackathon Demo</p>
+            <h1>AI Bounty Board</h1>
+          </div>
+        </div>
+        <nav>
+          <a href="#wallet">Wallet</a>
+          <a href="#create">Create</a>
+          <a href="#board">Board</a>
+          <a href="#studio">AI Studio</a>
+          <a href="#submit">Submit</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero reveal">
+          <div class="hero-copy">
+            <p class="eyebrow">Escrow-first marketplace for builders</p>
+            <h2 id="hero-headline">Loading headline...</h2>
+            <p id="hero-subheadline" class="hero-subheadline"></p>
+            <div class="hero-proofbar">
+              <div class="proof-pill">AI-assisted scope</div>
+              <div class="proof-pill">Stablecoin escrow</div>
+              <div class="proof-pill">Wallet-aware workflow</div>
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#submit">Launch a submission</a>
+              <a class="button ghost" href="#studio">Use AI brief writer</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="signal-card signal-card-premium">
+              <span class="signal-label">Sponsor signal</span>
+              <strong>Escrow pre-funded</strong>
+              <p>Stablecoin reward is locked before builders start work.</p>
+            </div>
+            <div class="signal-card">
+              <span class="signal-label">Builder signal</span>
+              <strong>AI scope assist</strong>
+              <p>Turn rough ideas into sharp hackathon briefs in seconds.</p>
+            </div>
+            <div class="hero-mini-metrics">
+              <div class="mini-metric">
+                <span>Funding rail</span>
+                <strong>USDC / USDT</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Review mode</span>
+                <strong>AI + sponsor</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid reveal" id="stats-grid"></section>
+
+        <section class="panel demo-flow-panel reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">1-minute demo path</p>
+              <h3>Show these four moments</h3>
+            </div>
+            <span class="pill">Recording mode</span>
+          </div>
+          <div class="demo-flow-grid">
+            <article class="demo-step">
+              <span class="demo-step-index">01</span>
+              <strong>Sponsor drafts a bounty</strong>
+              <p class="muted">Use the create flow to show the sponsor side and escrow framing.</p>
+            </article>
+            <article class="demo-step">
+              <span class="demo-step-index">02</span>
+              <strong>AI rewrites the brief</strong>
+              <p class="muted">Jump to the AI copilot and generate a clearer, judge-ready challenge.</p>
+            </article>
+            <article class="demo-step">
+              <span class="demo-step-index">03</span>
+              <strong>Builder submits work</strong>
+              <p class="muted">Show the wallet-aware submission flow and AI review result.</p>
+            </article>
+            <article class="demo-step">
+              <span class="demo-step-index">04</span>
+              <strong>Sponsor approves payout</strong>
+              <p class="muted">End on the review board and approve a winner to complete the loop.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-grid lower-grid reveal">
+          <section class="panel escrow-analytics-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Escrow analytics</p>
+                <h3>Stablecoin funding dashboard</h3>
+              </div>
+              <span class="pill">Sponsor ops</span>
+            </div>
+            <div id="escrow-summary" class="stats-grid compact-stats"></div>
+            <div id="escrow-lanes" class="escrow-lanes"></div>
+          </section>
+
+          <section class="panel escrow-analytics-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">What judges should notice</p>
+                <h3>Why this feels product-ready</h3>
+              </div>
+            </div>
+            <div class="timeline-list">
+              <article class="timeline-step">
+                <p class="eyebrow">Trust</p>
+                <strong>Funding is visible</strong>
+                <p class="muted">Escrow analytics make the sponsor side feel operational instead of theoretical.</p>
+              </article>
+              <article class="timeline-step">
+                <p class="eyebrow">Signal</p>
+                <strong>Builders know what matters</strong>
+                <p class="muted">Live bounty cards, wallet identity, and review scoring create a coherent loop.</p>
+              </article>
+              <article class="timeline-step">
+                <p class="eyebrow">Roadmap</p>
+                <strong>Mainnet path is obvious</strong>
+                <p class="muted">Wallets, escrows, and review flows already map cleanly to real onchain implementation.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="content-grid lower-grid reveal" id="wallet">
+          <section class="panel wallet-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Wallet connection</p>
+                <h3>Connect sponsor or builder wallet</h3>
+              </div>
+              <button id="connect-wallet-button" class="button primary" type="button">Connect wallet</button>
+            </div>
+            <div class="wallet-grid">
+              <article class="wallet-card">
+                <p class="eyebrow">Status</p>
+                <strong id="wallet-status">Not connected</strong>
+                <p id="wallet-helper" class="muted">
+                  Connect a browser wallet to simulate sponsor funding and builder identity.
+                </p>
+              </article>
+              <article class="wallet-card">
+                <p class="eyebrow">Address</p>
+                <strong id="wallet-address">No wallet yet</strong>
+                <p id="wallet-chain" class="muted">Chain unknown</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel wallet-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">What the wallet unlocks</p>
+                <h3>Demo-ready Web3 actions</h3>
+              </div>
+            </div>
+            <div class="timeline-list">
+              <article class="timeline-step">
+                <p class="eyebrow">Sponsors</p>
+                <strong>Fund escrow</strong>
+                <p class="muted">Use the connected wallet as the identity behind bounty creation and escrow funding.</p>
+              </article>
+              <article class="timeline-step">
+                <p class="eyebrow">Builders</p>
+                <strong>Submit as wallet identity</strong>
+                <p class="muted">Attach a consistent wallet address to every submission for reputation and payout routing.</p>
+              </article>
+              <article class="timeline-step">
+                <p class="eyebrow">Judges</p>
+                <strong>Explain the roadmap</strong>
+                <p class="muted">This wallet layer makes the path to real onchain escrow and attestations much more believable.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="story-grid reveal">
+          <article class="panel story-panel">
+            <p class="eyebrow">Why now</p>
+            <h3>The bounty workflow is still broken</h3>
+            <p id="problem-copy" class="muted"></p>
+            <p id="solution-copy" class="muted"></p>
+          </article>
+          <article class="panel story-panel accent-panel">
+            <p class="eyebrow">Hackathon angle</p>
+            <h3>Built to sell the full loop in one demo</h3>
+            <p id="hook-copy" class="muted"></p>
+          </article>
+        </section>
+
+        <section class="feature-grid reveal" id="feature-grid"></section>
+
+        <section class="content-grid lower-grid reveal">
+          <section class="panel creator-panel" id="create">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Sponsor workflow</p>
+                <h3>Create and fund a bounty</h3>
+              </div>
+            </div>
+            <form id="create-bounty-form" class="stack-form">
+              <label>
+                Sponsor
+                <input name="sponsor" placeholder="0G Builders Circle" required />
+              </label>
+              <label>
+                Bounty title
+                <input name="title" placeholder="Ship an AI trading journal with attestations" required />
+              </label>
+              <label>
+                Chain
+                <input name="chain" placeholder="Arbitrum" required />
+              </label>
+              <label>
+                Prize pool
+                <input name="prize" placeholder="$5,000" required />
+              </label>
+              <label>
+                Payout rail
+                <input name="payout" placeholder="USDT escrow" required />
+              </label>
+              <label>
+                Target audience
+                <input name="audience" placeholder="Active DeFi users who need clearer journaling" required />
+              </label>
+              <label>
+                Summary
+                <textarea
+                  name="summary"
+                  rows="3"
+                  placeholder="We want a lightweight journaling product that turns trades into verifiable performance stories."
+                  required
+                ></textarea>
+              </label>
+              <button class="button primary" type="submit">Create bounty draft</button>
+            </form>
+            <div id="create-bounty-result" class="submission-result">
+              <p class="muted">New sponsor drafts and escrow checks will appear here.</p>
+            </div>
+          </section>
+
+          <section class="panel timeline-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Escrow lifecycle</p>
+                <h3>From draft to payout release</h3>
+              </div>
+            </div>
+            <div id="escrow-timeline" class="timeline-list"></div>
+          </section>
+        </section>
+
+        <section class="content-grid reveal">
+          <section class="panel board-panel" id="board">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Live opportunities</p>
+                <h3>Featured bounties</h3>
+              </div>
+              <span class="pill">Escrow-backed</span>
+            </div>
+            <div id="bounty-list" class="bounty-list"></div>
+          </section>
+
+          <aside class="panel leaderboard-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Momentum</p>
+                <h3>Top builders</h3>
+              </div>
+            </div>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+          </aside>
+        </section>
+
+        <section class="content-grid lower-grid reveal">
+          <section class="panel studio-panel" id="studio">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">AI sponsor copilot</p>
+                <h3>Rewrite a rough bounty brief</h3>
+              </div>
+            </div>
+            <form id="brief-form" class="stack-form">
+              <label>
+                Title
+                <input name="title" placeholder="AI wallet assistant for first-time users" required />
+              </label>
+              <label>
+                Problem
+                <textarea
+                  name="problem"
+                  rows="3"
+                  placeholder="Most wallets explain signatures poorly, so users click through without confidence."
+                  required
+                ></textarea>
+              </label>
+              <label>
+                Audience
+                <input name="audience" placeholder="Retail traders entering Base" required />
+              </label>
+              <label>
+                Payout rail
+                <input name="payout" placeholder="USDC escrow on Arbitrum" required />
+              </label>
+              <button class="button primary" type="submit">Generate hackathon-ready brief</button>
+            </form>
+            <div id="brief-output" class="brief-output">
+              <p class="muted">Your AI-enhanced brief will appear here.</p>
+            </div>
+          </section>
+
+          <section class="panel submit-panel" id="submit">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Builder workflow</p>
+                <h3>Submit a project</h3>
+              </div>
+            </div>
+            <form id="submission-form" class="stack-form">
+              <label>
+                Project name
+                <input name="projectName" placeholder="ProofPilot" required />
+              </label>
+              <label>
+                Select bounty
+                <select name="bountyId" id="bounty-select"></select>
+              </label>
+              <label>
+                Demo URL
+                <input name="demoUrl" placeholder="https://your-demo.vercel.app" required />
+              </label>
+              <label>
+                Repo URL
+                <input name="repoUrl" placeholder="https://github.com/you/repo" required />
+              </label>
+              <button class="button primary" type="submit">Send to review queue</button>
+            </form>
+            <div id="submission-result" class="submission-result">
+              <p class="muted">AI review score and sponsor checklist will show up here.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel submissions-panel reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Sponsor dashboard</p>
+              <h3>Recent submissions</h3>
+            </div>
+            <span class="pill">Live triage</span>
+          </div>
+          <div id="submission-feed" class="submission-feed"></div>
+        </section>
+
+        <section class="panel architecture-panel reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Architecture</p>
+              <h3>How the product loop works</h3>
+            </div>
+          </div>
+          <ol id="architecture-list" class="architecture-list"></ol>
+        </section>
+
+        <section class="content-grid lower-grid reveal">
+          <section class="panel kit-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Submission copilot</p>
+                <h3>Generate hackathon answers</h3>
+              </div>
+            </div>
+            <form id="submission-kit-form" class="stack-form">
+              <label>
+                Track
+                <input name="track" placeholder="AI x Web3" required />
+              </label>
+              <label>
+                Project name
+                <input name="project" placeholder="AI Bounty Board" required />
+              </label>
+              <label>
+                Target chain
+                <input name="chain" placeholder="Arbitrum" required />
+              </label>
+              <button class="button primary" type="submit">Generate copy-paste answers</button>
+            </form>
+            <div id="submission-kit-result" class="brief-output">
+              <p class="muted">Your one-liner, problem, solution, and stack summary will appear here.</p>
+            </div>
+          </section>
+
+          <section class="panel faq-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Judge FAQ</p>
+                <h3>Likely questions, ready answers</h3>
+              </div>
+            </div>
+            <div id="judge-faq" class="faq-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="bounty-modal" class="modal-shell hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-panel">
+        <button id="close-bounty-modal" class="modal-close" type="button">Close</button>
+        <div id="bounty-modal-content"></div>
+      </div>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

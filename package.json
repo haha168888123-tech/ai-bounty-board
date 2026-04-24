@@ -1,0 +1,13 @@
+{
+  "name": "ai-bounty-board",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hackathon demo for an AI-powered bounty marketplace",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
